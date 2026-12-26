@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["openencore-core", "uniffi-bindgen"]
+
+[workspace.dependencies]
+uniffi = "0.33"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 1
