@@ -205,9 +205,10 @@ struct Theme: Identifiable {
         return Theme(name: name, look: look)
     }
 
+    /// The first is what the app starts with.
     static let all: [Theme] = [
-        make("Dusk") { _ in },
         make("Midnight") { $0.tint = "000000"; $0.background = .solid; $0.headings = .standard; $0.playerBackground = .black },
+        make("Dusk") { _ in },
         make("Daybreak") { $0.mode = .light; $0.accent = "E8603C"; $0.tint = "FFB38A"; $0.background = .gradient; $0.glowMatchesArtwork = false; $0.playerBackground = .theme },
         make("Paper") {
             $0.mode = .light; $0.accent = "7A4B2A"; $0.tint = "E8D9B8"; $0.background = .solid; $0.cards = .none; $0.corners = 0.3
@@ -312,9 +313,9 @@ struct HomeLayout: Codable, Equatable {
 
 /// The Home Screen icon.
 enum AppIcon: String, Choice {
-    case dusk, midnight, daybreak, lagoon, forest, blossom, mono, vinyl, headphones, cassette, keys, levels
-    /// The name iOS knows it by; the original has none.
-    var alternate: String? { self == .dusk ? nil : "AppIcon-\(name)" }
+    case black, dusk, midnight, daybreak, lagoon, forest, blossom, mono, vinyl, headphones, cassette, keys, levels
+    /// The name iOS knows it by; the standard one has none.
+    var alternate: String? { self == .black ? nil : "AppIcon-\(name)" }
     var preview: String { "Icon-\(name)" }
 }
 

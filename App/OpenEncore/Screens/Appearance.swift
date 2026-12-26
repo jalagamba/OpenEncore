@@ -96,7 +96,7 @@ private struct MainPage: View {
             link(.icon, "app", "")
         }
         Section {
-            Button("Reset Appearance", role: .destructive) { withAnimation { settings.apply(Look()) } }
+            Button("Reset Appearance", role: .destructive) { withAnimation { settings.apply(Theme.all[0].look) } }
         } footer: { Text("Goes back to Dusk. Your saved looks and Home layout stay.") }
         .alert("Save this look", isPresented: $naming) {
             TextField("Name", text: $name)

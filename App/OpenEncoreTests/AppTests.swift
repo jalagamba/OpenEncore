@@ -269,7 +269,8 @@ final class AppTests: XCTestCase {
     // MARK: Appearance
 
     func testLooksAreRemembered() throws {
-        XCTAssertEqual(rig.settings.look, Look())
+        XCTAssertEqual(rig.settings.look, Theme.all[0].look)
+        XCTAssertEqual(Shades(rig.settings.look, .dusk, .dark).base, .black, "starts out black")
         rig.settings.apply(Theme.all.first { $0.name == "Neon" }!.look)
         rig.settings.look.corners = 0.4
         rig.settings.savedLooks = [SavedLook(name: "Mine", look: rig.settings.look)]

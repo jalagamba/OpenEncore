@@ -34,7 +34,7 @@ final class Settings {
     init(core: Core) {
         self.core = core
         func read(_ key: String) -> String? { (try? core.setting(key: key)) ?? nil }
-        look = Look.reading(read("look"), over: Look())
+        look = read("look").map { Look.reading($0, over: Look()) } ?? Theme.all[0].look
         savedLooks = read("looks").flatMap { try? JSONDecoder().decode([SavedLook].self, from: Data($0.utf8)) } ?? []
         layout = HomeLayout.reading(read("layout"), over: HomeLayout())
         playback = Playback.reading(read("playback"), over: Playback())

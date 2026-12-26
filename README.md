@@ -49,14 +49,14 @@ MP3, AAC, M4A/ALAC, FLAC, WAV, AIFF and CAF are supported, plus M3U, M3U8 and PL
 
 Everything is in **Settings → Appearance** (the gear on Home). Changes apply at once, with a preview at the top.
 
-- **Themes:** fourteen to start from. Change anything, then *Save This Look* to keep it alongside them.
+- **Themes:** fourteen, starting with a black one. Change anything, then *Save This Look* to keep it alongside them.
 - **Color:** light, dark or automatic; any accent color, or one taken from the cover that's playing; any background color.
 - **Background:** glow, gradient, aurora, spotlight, horizon, solid, or your own photo with blur and fade.
 - **Fonts:** six typefaces for headings and for everything else, and four heading weights.
 - **Covers and lists:** corner rounding, covers per row, sizes, spacing, card fill, whether lists show covers and lengths, and what is drawn for music without a cover.
 - **Player:** cover, circle, spinning record, cassette or edge-to-edge art; four backgrounds; five progress styles; five play buttons; centered titles; and how the mini player shows progress.
 - **Home and tabs:** your own greeting, which of nine sections show and in what order, how mixes and recent songs are laid out, up to two extra tabs, and which tab opens first.
-- **App icon:** twelve.
+- **App icon:** thirteen.
 
 Colors you pick are adjusted just enough to keep text readable.
 

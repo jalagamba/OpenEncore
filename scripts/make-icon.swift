@@ -1,4 +1,4 @@
-// Draws the app icons: a musical note with a record for its head, in seven
+// Draws the app icons: a musical note with a record for its head, in eight
 // colors, and a few other musical things.
 // Usage: swift scripts/make-icon.swift App/OpenEncore/Assets.xcassets
 import AppKit
@@ -7,8 +7,9 @@ typealias Color3 = (r: Double, g: Double, b: Double)
 enum Design { case note, record, headphones, cassette, keys, levels }
 struct Palette { let name: String; var design = Design.note; let back: [Color3]; let ink: [Color3] }
 let palettes = [
+    Palette(name: "Black", back: [(0, 0, 0), (0, 0, 0)], ink: [(1, 1, 1), (1, 1, 1), (0.80, 0.80, 0.82)]),
     Palette(name: "Dusk", back: [(0.17, 0.10, 0.36), (0.06, 0.04, 0.14)], ink: [(1, 0.80, 0.42), (1, 0.45, 0.42), (0.86, 0.36, 0.78)]),
-    Palette(name: "Midnight", back: [(0.07, 0.08, 0.12), (0, 0, 0)], ink: [(1, 1, 1), (0.74, 0.80, 0.96), (0.46, 0.54, 0.82)]),
+    Palette(name: "Midnight", back: [(0.08, 0.13, 0.30), (0.02, 0.03, 0.10)], ink: [(1, 1, 1), (0.74, 0.80, 0.96), (0.46, 0.54, 0.82)]),
     Palette(name: "Daybreak", back: [(1, 0.95, 0.88), (1, 0.80, 0.68)], ink: [(1, 0.62, 0.26), (0.94, 0.36, 0.26), (0.76, 0.20, 0.36)]),
     Palette(name: "Lagoon", back: [(0.02, 0.30, 0.36), (0.01, 0.10, 0.15)], ink: [(0.90, 1, 0.82), (0.36, 0.92, 0.80), (0.16, 0.62, 0.80)]),
     Palette(name: "Forest", back: [(0.10, 0.27, 0.17), (0.03, 0.09, 0.06)], ink: [(1, 0.96, 0.62), (0.72, 0.86, 0.40), (0.30, 0.66, 0.40)]),
@@ -55,6 +56,7 @@ func draw(_ p: Palette, side: Int) -> Data {
         let (x, y, r) = (420.0, 352.0, 196.0)
         mark.addPath(circle(x, y, r))
         mark.addPath(box(x + r - 66, y, 66, 494, 33))
+        mark.addPath(box(x + r - 66, y, 66, 60, 0))
         let flag = CGMutablePath(), left = x + r - 66
         flag.move(to: CGPoint(x: left + 33, y: 806))
         flag.addCurve(to: CGPoint(x: 800, y: 474), control1: CGPoint(x: left + 74, y: 716), control2: CGPoint(x: 846, y: 676))
@@ -116,7 +118,7 @@ func write(_ folder: String, _ png: Data, _ entry: String) throws {
     try Data(#"{"images":[{"filename":"icon.png",\#(entry)}],\#(info)}"#.utf8).write(to: folder.appendingPathComponent("Contents.json"))
 }
 for p in palettes {
-    try write(p.name == "Dusk" ? "AppIcon.appiconset" : "AppIcon-\(p.name).appiconset", draw(p, side: 1024), #""idiom":"universal","platform":"ios","size":"1024x1024""#)
+    try write(p.name == palettes[0].name ? "AppIcon.appiconset" : "AppIcon-\(p.name).appiconset", draw(p, side: 1024), #""idiom":"universal","platform":"ios","size":"1024x1024""#)
     // Apps can't show their own icons, so the picker has small copies.
     try write("Icon-\(p.name).imageset", draw(p, side: 216), #""idiom":"universal","scale":"3x""#)
 }
